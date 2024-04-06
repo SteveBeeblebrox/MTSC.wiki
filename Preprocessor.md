@@ -41,7 +41,7 @@ Unless otherwise stated, the following pragmas behave like their C/C++ counterpa
   - Acts as an extended form of `///#line`
   - If `arg` starts with a `+` or `-`, the current line number is shifted down or up respectively by the number of lines following the sign
   - If `arg` has no sign, this sets the current line number to the value of `arg`
-  - Because of this, `line(123)` and `line(+123)` are not equivilant
+  - Because of this, `line(123)`, `line(+123)`, and `line(-123)` all act different
 + `///#pragma mtsc eval(arg)`
 
 ## Macros
