@@ -43,5 +43,5 @@ Unless otherwise stated, the following pragmas behave like their C/C++ counterpa
   - If `arg` has no sign, this sets the current line number to the value of `arg`
   - Because of this, `line(123)`, `line(+123)`, and `line(-123)` all act different
 + `///#pragma mtsc eval(arg)`
-
+  - Experimental and not yet documented
 ## Macros
