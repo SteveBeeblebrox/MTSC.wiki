@@ -30,7 +30,7 @@ Unless otherwise stated, the following directives behave like their C/C++ counte
   - The byte contents of the relative file are inserted as comma separated hex literals
 
 ## Pragmas
-Both `///#pragma arg`, `_Pragma(arg)`, and `__pragma(arg)` are supported. Unless otherwise stated, the following pragmas behave like their C/C++ counterparts.
+The forms `///#pragma arg`, `_Pragma(arg)`, and `__pragma(arg)` all work as normal. Unless otherwise stated, the following pragma options behave like their C/C++ counterparts.
 
 ### Common Pragmas
 + `///#pragma once`
