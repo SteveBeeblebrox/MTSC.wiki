@@ -11,6 +11,7 @@ Unless otherwise stated, the following directives behave like their C/C++ counte
 
 ### Control Directives
 + `///#if`
+  - Supports `defined()` and `__has_include()`
 + `///#ifdef`
 + `///#ifndef`
 + `///#else`
@@ -18,6 +19,8 @@ Unless otherwise stated, the following directives behave like their C/C++ counte
 + `///#endif`
 
 ### Misc Directives
++ `///#include`
++ `///#include_next`
 + `///#error`
 + `///#warning`
 + `///#line`
@@ -27,7 +30,7 @@ Unless otherwise stated, the following directives behave like their C/C++ counte
   - The byte contents of the relative file are inserted as comma separated hex literals
 
 ## Pragmas
-Unless otherwise stated, the following pragmas behave like their C/C++ counterparts.
+Both `///#pragma arg`, `_Pragma(arg)`, and `__pragma(arg)` are supported. Unless otherwise stated, the following pragmas behave like their C/C++ counterparts.
 
 ### Common Pragmas
 + `///#pragma once`
@@ -44,4 +47,15 @@ Unless otherwise stated, the following pragmas behave like their C/C++ counterpa
   - Because of this, `line(123)`, `line(+123)`, and `line(-123)` all act different
 + `///#pragma mtsc eval(arg)`
   - Experimental and not yet documented
+
 ## Macros
+Unless otherwise stated, the following macros behave like their C/C++ counterparts.
++ `__LINE__`
++ `__FILE__`
++ `__BASE_FILE__`
++ `__DATE__`
++ `__TIME__`
++ `__INCLUDE_LEVEL__`
+
++ `__MTSC_VERSION__`
++ `__NEWLINE__`
