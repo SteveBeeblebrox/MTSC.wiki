@@ -2,13 +2,14 @@
 MTSC includes a heavily modified C/C++ preprocessor based on [Boost Wave](https://github.com/boostorg/wave). For compatibility, it is gated behind the `-p/--preprocessor` CLI flag. Since `#abc` is already valid JavaScript for ES6 private class fields, MTSC instead looks for preprocessor directives within single-line triple-slash comments (e.g. `///#define ...`).
 
 ## Directives
-The following is a list of supported preprocessor directives that behave like their C/C++ counterparts.
+Unless otherwise stated, the following directives behave like their C/C++ counterparts.
 
-### Macros
+### Macro Directives
 + `///#define`
+  - Variadics and placemarkers are supported
 + `///#undef`
 
-### Control
+### Control Directives
 + `///#if`
 + `///#ifdef`
 + `///#ifndef`
@@ -16,10 +17,15 @@ The following is a list of supported preprocessor directives that behave like th
 + `///#elif`
 + `///#endif`
 
-### Misc
+### Misc Directives
 + `///#error`
 + `///#warning`
 + `///#line`
 + `///#pragma`
++ `///#embed`
+  - Only supports the `///#embed "path/to/file..."` form
+  - The byte contents of the relative file are inserted as comma separated hex literals
+
+## Pragmas
 
 ## Macros
