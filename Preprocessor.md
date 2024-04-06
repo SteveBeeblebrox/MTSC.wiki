@@ -27,5 +27,21 @@ Unless otherwise stated, the following directives behave like their C/C++ counte
   - The byte contents of the relative file are inserted as comma separated hex literals
 
 ## Pragmas
+Unless otherwise stated, the following pragmas behave like their C/C++ counterparts.
+
+### Common Pragmas
++ `///#pragma once`
++ `///#pragma region`
+  - Accepted, but does nothing
++ `///#pragma endregion`
+  - Accepted, but does nothing
+
+### MTSC Specific Pragmas
++ `///#pragma mtsc line(arg)`
+  - Acts as an extended form of `///#line`
+  - If `arg` starts with a `+` or `-`, the current line number is shifted down or up respectively by the number of lines following the sign
+  - If `arg` has no sign, this sets the current line number to the value of `arg`
+  - Because of this, `line(123)` and `line(+123)` are not equivilant
++ `///#pragma mtsc eval(arg)`
 
 ## Macros
