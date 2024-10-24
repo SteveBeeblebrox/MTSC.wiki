@@ -1,7 +1,7 @@
 ***This article describes upcoming changes***
 ---
 # Preprocessor
-Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's proc_macro functions.
+Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's proc macro functions.
 
 ```ts
 /*
