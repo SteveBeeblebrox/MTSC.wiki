@@ -85,9 +85,7 @@ define/undef
 
 ## Removed Features
 The following features have been removed since they are unneeded with proc macros or were artifacts of C:
-+ `///#pragma mtsc eval(arg)`
-+ `///#pragma mtsc line(arg)`
-+ `///#line`
++ `///#pragma mtsc eval(arg)` - no longer required since directives are now proc macros and macros can call other macros
 + `///#include_next`
 + `__has_include()`
 + `///#ifdef`, `///#ifndef`
@@ -101,6 +99,10 @@ The following features are currently missing but will be added back later:
 + `__MAIN__`
 + `__MTSC_VERSION__`
 + `defined()`
+
+The following features *may* be readded if found to be needed: 
++ `///#pragma mtsc line(arg)`
++ `///#line`
 
 The following features will be added soon:
 + namespaced proc macros (`foo.bar.baz!!`)
