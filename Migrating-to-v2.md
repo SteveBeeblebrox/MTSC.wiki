@@ -47,7 +47,7 @@ pragma!!(endregion)
 
 /*
  * Instead of if, elif, and else directives, use compile-time expressions inside of plain if statements.
- * As a special case to cexpr, when evaluating to a falsey value in an if condition, that branch is removed .
+ * As a special case to cexpr, when evaluating to a falsey value in an if condition, that branch is removed.
  */
 ///#if EXPR
 A()
