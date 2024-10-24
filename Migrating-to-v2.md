@@ -69,18 +69,15 @@ console.log(cexpr!!(new Date().toDateString().slice(4)))
 define/undef
 
 ## Removed Features
-The following features have been removed:
+The following features have been removed since they are unneeded with proc macros or were artifacts of C:
 + `///#pragma mtsc eval(arg)`
 + `///#pragma mtsc line(arg)`
 + `///#line`
 + `///#include_next`
-+ `__DATE__`, `__TIME__`
-+ `__NEWLINE__`
 + `__has_include()`
 + `///#ifdef`, `///#ifndef`
-+ `__func__`
++ `__NEWLINE__`
 + C Digraphs
-
 
 ## Unimplemented Features
 The following features are currently missing but will be added back later:
