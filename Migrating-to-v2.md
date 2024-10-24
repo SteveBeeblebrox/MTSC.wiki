@@ -91,7 +91,7 @@ The following features have been removed since they are unneeded with proc macro
 + `__NEWLINE__`
 + C Digraphs
 
-## Unimplemented Features
+## Unimplemented and Planned Features
 The following features are currently missing but will be added back later:
 + `__BASE_FILE__`
 + `__INCLUDE_LEVEL__`
@@ -99,6 +99,11 @@ The following features are currently missing but will be added back later:
 + `__MTSC_VERSION__`
 + `///#include <file>`
 + `defined()`
+
+The following features will be added soon:
++ namespaced proc macros (`foo.bar.baz!!`)
++ global transforms
++ ability to undefine macros
 
 ## New Features
 + `env!!(name)`
