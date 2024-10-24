@@ -16,6 +16,9 @@ At the most abstract level, MTSC's procedural macros are simply an identifier fo
 ///#include "file.ts"
 include!!('file.ts');
 
+///#include <file.ts>
+include!!('<file.ts>')
+
 ///#embed 'file.bin'
 embed!!('file.bin')
 
@@ -97,7 +100,6 @@ The following features are currently missing but will be added back later:
 + `__INCLUDE_LEVEL__`
 + `__MAIN__`
 + `__MTSC_VERSION__`
-+ `///#include <file>`
 + `defined()`
 
 The following features will be added soon:
