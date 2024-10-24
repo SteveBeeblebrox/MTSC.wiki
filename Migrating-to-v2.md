@@ -101,6 +101,7 @@ The following features are currently missing but will be added back later:
 + `__MAIN__`
 + `__MTSC_VERSION__`
 + `defined()`
++ Command line macros like `-DDEBUG`
 
 The following features *may* be readded if found to be needed: 
 + `///#pragma mtsc line(arg)`
