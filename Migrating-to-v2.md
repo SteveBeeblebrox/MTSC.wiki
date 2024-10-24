@@ -1,7 +1,9 @@
 ***This article describes upcoming changes***
 ---
 # Preprocessor
-Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's procedural macros. This fixes several quirks, reduces the likelihood of future bugs, and is over all more powerful and flexible.
+Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's procedural macros. This fixes several quirks\*, reduces the likelihood of future bugs, and is over all more powerful and flexible.
+
+\* e.g. procedural macros do not expand in backtick strings unlike prior macros
 
 ## Procedural Macros
 At the most abstract level, MTSC's procedural macros are simply an identifier followed by two non-null assertions (`foo!!`) that act as a trigger for syntax transforms. Usually proc macros will be used in one of three ways:
@@ -47,7 +49,7 @@ pragma!!(endregion)
 
 /*
  * Instead of if, elif, and else directives, use compile-time expressions inside of plain if statements.
- * As a special case to cexpr, when evaluating to a falsey value in an if condition, that branch is removed.
+ * As a special case to cexpr, when evaluating to a falsey value in an if condition, that branch is removed, and if evaluating to truthy, then the branch replaces the statement. 
  */
 ///#if EXPR
 A()
