@@ -1,7 +1,13 @@
 ***This article describes upcoming changes***
 ---
 # Preprocessor
-Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's proc macro functions.
+Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's procedural macros. This fixes several quirks, reduces the likelihood of future bugs, and is over all more powerful and flexible.
+
+## Procedural Macros
+At the most abstract level, MTSC's procedural macros are simply an identifier followed by two non-null assertions (`foo!!`) that act as a trigger for syntax transforms. Usually proc macros will be used in one of three ways:
++ Values - This is the simplest type of procedural macro. It simply replaces the macro with some value. For example, `file!!` becomes a string holding the current file name. 
++ Functions - Functional proc macros act on the AST of their arguments and replace themselves with some expression. For example, `strc!!(1 + 1)` becomes the string `'1 + 1'` and `include!!('example.ts')` injects the contents of the file `example.ts`.
++ Annotations
 
 ```ts
 /*
@@ -65,6 +71,12 @@ console.log(cexpr!!(new Date().toTimeString().split(' ')[0]))
 
 console.log(__DATE__)
 console.log(cexpr!!(new Date().toDateString().slice(4)))
+
+/*
+ * __FILE__ and __LINE__ are also proc macros
+ */
+console.log(`${__FILE__}:__LINE__`)
+console.log(`${file!!}:${line!!});
 ```
 define/undef
 
