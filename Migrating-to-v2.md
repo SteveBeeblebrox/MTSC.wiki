@@ -1,13 +1,14 @@
 ***This article describes upcoming changes***
+---
 # Preprocessor
 Older versions of MTSC used a C like preprocessor; however, new versions provide one more like Rust's proc_macro functions.
 
 ```ts
+/*
+ * Many prior preprocessor directives are now proc macro functions. 
+ */
 ///#include "file.ts"
 include!!('file.ts');
-
-///#include <file.ts>
-// NOT IMPLEMENTED
 
 ///#embed 'file.bin'
 embed!!('file.bin')
@@ -18,6 +19,9 @@ error!!('Error Text')
 ///#warning Warning Text
 warning!!('Warning Text')
 
+/*
+ * _Pragma and __pragma have also been replaced by a proc macro.
+ */
 ///#pragma ...
 _Pragma("...")
 __pragma(...)
@@ -32,27 +36,35 @@ pragma!!(region)
 ///#pragma endregion
 pragma!!(endregion)
 
+/*
+ * Instead of if, elif, and else directives, use compile-time expressions inside of plain if statements.
+ * As a special case to cexpr, when evaluating to a falsey value in an if condition, that branch is removed .
+ */
 ///#if EXPR
-A
+A()
 ///#elif EXPR
-B
+B()
 ///#else
-C
+C()
 ///#endif
+
 if(cexpr!!(EXPR)) {
-    A
+    A()
 } else if(cexpr!!(EXPR)) {
-    B
+    B()
 } else {
-    C
+    C()
 }
 
+/*
+ * The __TIME__ and __DATE__ macros can also be replaced with compile-time expressions.
+ * Note that the format of __DATE__ below is slightly different.
+ */
 console.log(__TIME__)
 console.log(cexpr!!(new Date().toTimeString().split(' ')[0]))
 
 console.log(__DATE__)
 console.log(cexpr!!(new Date().toDateString().slice(4)))
-// not identical, but close
 ```
 define/undef
 
